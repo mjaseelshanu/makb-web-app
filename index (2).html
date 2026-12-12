@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MAKB Snacks Hub</title>
+<meta name="description" content="Order snacks from MAKB Snacks Hub, wholesale bakery in Malappuram.">
+<meta name="theme-color" content="#3A1A08">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#FFF6EA;--ink:#3A1A08;--muted:#6B5546;--orange:#F57C15;--line:#EBD9C0;--sand:#F5E6D0;--brown:#8B4513}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;font-size:15px}
+.serif{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+#app{height:100%;display:flex;flex-direction:column;max-width:520px;margin:0 auto}
+#screen{flex:1;overflow-y:auto;overflow-x:hidden}
+.pad{padding:20px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.row{display:flex;align-items:center}
+.logo{width:48px;height:52px;object-fit:cover;border-radius:8px}
+.muted{color:var(--muted)}
+.search{width:100%;height:48px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:0 18px;font-size:14px}
+.search::placeholder{color:var(--muted);opacity:1}
+.banner{background:var(--ink);border-radius:20px;padding:20px 22px;color:var(--bg)}
+.banner h2{margin:0 0 6px;font-size:26px;line-height:1.15}
+.banner p{margin:0;font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:#fff;font-weight:500;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--orange);border-color:var(--orange);font-weight:600;padding:0 20px}
+h3{margin:0;font-size:18px;font-weight:600}
+.card{background:#fff;border-radius:20px;padding:12px;display:flex;align-items:center;gap:16px;text-decoration:none;border:0;width:100%;text-align:left}
+.card img{width:88px;height:88px;object-fit:cover;border-radius:14px;flex-shrink:0}
+.card .nm{font-weight:600;font-size:16px}
+.card .pk{font-size:13px;color:var(--muted)}
+.card .nt{font-size:12px;font-weight:500;color:var(--brown)}
+.card .pr{font-weight:600;font-size:16px}
+.old{font-size:13px;color:var(--muted);text-decoration:line-through;font-weight:400;margin-left:8px}
+.offer{background:#FDE6CC;border:1px solid #F5B87A}
+.tag{display:inline-block;background:var(--ink);color:var(--bg);font-weight:600;font-size:11px;letter-spacing:.5px;padding:3px 10px;border-radius:10px}
+.nav{height:72px;flex-shrink:0;border-top:1px solid var(--line);background:#fff;display:flex;align-items:stretch;justify-content:space-around}
+.nav button{background:none;border:0;flex:1;font-size:14px}
+.nav button span{display:inline-block;padding:6px 0;border-bottom:3px solid transparent}
+.nav button.on span{font-weight:600;border-color:var(--orange)}
+.back{background:none;border:0;padding:0;min-height:44px;font-size:15px;text-align:left}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border-radius:18px;border:0;background:var(--orange);color:var(--ink);font-weight:600;font-size:17px;text-decoration:none}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.hero{width:100%;height:300px;object-fit:cover;display:block}
+.script{font-family:"Brush Script MT","Segoe Script",cursive;font-size:26px;color:var(--brown)}
+.step{width:48px;height:48px;border-radius:24px;border:1px solid var(--ink);background:#fff;font-size:24px;line-height:1}
+.step.dark{background:var(--ink);color:var(--bg)}
+.lbl{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+.inp{width:100%;height:48px;border:1px solid #C9AE86;border-radius:16px;background:#fff;padding:0 18px;font-size:15px}
+.inp.bad{border-color:#B3261E}
+.err{color:#B3261E;font-size:13px;margin-top:4px}
+.pay{display:flex;align-items:center;gap:12px;height:52px;border-radius:16px;background:#fff;padding:0 18px;margin-bottom:8px}
+.pay input{width:20px;height:20px;margin:0;accent-color:var(--orange)}
+.sum{background:var(--sand);border-radius:20px;padding:18px 20px}
+.sum div{display:flex;justify-content:space-between;margin-bottom:8px}
+.sum .tot{font-weight:600;font-size:19px;margin:4px 0 0}
+.rm{background:none;border:0;color:var(--brown);font-weight:500;min-height:44px;padding:0 8px}
+.steps{background:var(--sand);border-radius:20px;padding:18px 20px}
+.steps div{margin-bottom:10px;color:var(--muted)}
+.steps div:last-child{margin:0}
+.steps .now{color:var(--ink);font-weight:600}
+.free{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:16px;background:#E3F1DF;color:#1F5A2B;font-weight:600;font-size:13px}
+.gap{display:flex;flex-direction:column;gap:16px}
+.gap12{display:flex;flex-direction:column;gap:12px}
+@supports (height:100dvh){html,body{height:100dvh}}
+@media (min-width:600px){body{background:#EBD9C0}#app{background:var(--bg);box-shadow:0 0 30px rgba(58,26,8,.2)}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="screen"></div>
+  <div id="nav" class="nav"></div>
+</div>
+<script>
+var WA = '919605088073';
+
+var P = [
+  {id:'madakku', name:'Ghee Madakku', price:239, old:259, pack:'1 kg', img:'madakku.jpg', hero:'hero.jpg', note:'', tagline:'Our special',
+   desc:'Traditional Ghee Madakku with authentic Kerala taste. Famous in Vailathur, Tirur, loved for its crisp, flaky layers and rich ghee flavour.'},
+  {id:'achappam', name:'Achappam', price:259, pack:'1 kg', img:'achappam.jpg', note:'Made with coconut oil', tagline:'',
+   desc:'Crisp Achappam, made with coconut oil.'},
+  {id:'banana', name:'Banana Chips', price:499, pack:'1 kg', img:'banana.jpg', note:'Made with coconut oil', tagline:'',
+   desc:'Banana chips, made with coconut oil.'},
+  {id:'osmania', name:'Osmania Biscuit', price:159, pack:'26 pieces', img:'osmania.jpg', note:'', tagline:'',
+   desc:'Osmania biscuits, freshly baked. 26 pieces per pack.'},
+  {id:'rusk', name:'Ghee Rusk', price:239, pack:'1 kg', img:'rusk.jpg', note:'', tagline:'',
+   desc:'Ghee rusk, freshly baked.'},
+  {id:'nurukku', name:'Tomato Nurukku', price:229, pack:'1 kg', img:'nurukku.jpg', note:'', tagline:'',
+   desc:'Tomato nurukku, a crunchy spicy snack.'},
+  {id:'tapioca', name:'Tapioca Chips', price:219, pack:'1 kg', img:'tapioca.jpg', note:'', tagline:'',
+   desc:'Crisp tapioca chips.'}
+];
+var GROUPS = {
+  most:   ['madakku','achappam','banana','osmania'],
+  sweets: ['madakku','osmania','achappam','rusk'],
+  non:    ['banana','nurukku','tapioca'],
+  spicy:  ['nurukku']
+};
+var CHIPS = [['all','All'],['most','Most selling'],['sweets','Sweets'],['non','Non sweets'],['spicy','Spicy']];
+var STEPS = ['Sent','Confirmed by MAKB','Out for delivery','Delivered and paid'];
+
+function byId(id){ for (var i=0;i<P.length;i++) if (P[i].id===id) return P[i]; }
+function inr(n){ return '₹ ' + Number(n).toLocaleString('en-IN'); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function load(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+var cart = load('makb_cart', {});
+var lastOrder = load('makb_order', null);
+var state = {chip:'all', q:'', pid:null, qty:5, pay:'UPI', form:{}};
+var stack = ['home'];
+var screen = document.getElementById('screen');
+var nav = document.getElementById('nav');
+
+function cartCount(){ var n=0; for (var k in cart) n++; return n; }
+function cartLines(){
+  var out=[]; for (var k in cart){ var p=byId(k); if(p) out.push({p:p, qty:cart[k]}); } return out;
+}
+function cartPacks(){ return cartLines().reduce(function(a,l){return a+l.qty;},0); }
+function cartTotal(){ return cartLines().reduce(function(a,l){return a+l.qty*l.p.price;},0); }
+
+function go(s){ stack.push(s); history.pushState(stack.slice(),''); render(); }
+function goRoot(s){ stack = [s]; history.replaceState(stack.slice(),''); render(); }
+function back(){ if (stack.length>1) history.back(); }
+window.addEventListener('popstate', function(e){ stack = e.state ? e.state.slice() : ['home']; render(); });
+
+function renderNav(cur){
+  var items = [['home','Home'],['cart','Cart ('+cartCount()+')'],['orders','My order']];
+  nav.style.display = (cur==='home'||cur==='cart'||cur==='orders') ? 'flex' : 'none';
+  nav.innerHTML = items.map(function(i){
+    return '<button data-nav="'+i[0]+'" class="'+(cur===i[0]?'on':'')+'"><span>'+i[1]+'</span></button>';
+  }).join('');
+  Array.prototype.forEach.call(nav.querySelectorAll('button'), function(b){
+    b.onclick = function(){ goRoot(b.getAttribute('data-nav')); };
+  });
+}
+
+function render(){
+  var cur = stack[stack.length-1];
+  if ((cur==='product' && !state.pid) || (cur==='sent' && !lastOrder)){ stack=['home']; cur='home'; }
+  renderNav(cur);
+  if (cur==='home') renderHome();
+  else if (cur==='product') renderProduct();
+  else if (cur==='cart') renderCart();
+  else if (cur==='delivery') renderDelivery();
+  else if (cur==='sent') renderSent();
+  else if (cur==='orders') renderOrders();
+  screen.scrollTop = 0;
+}
+
+/* ---------- Home ---------- */
+function productCard(p){
+  return '<button class="card" data-pid="'+p.id+'"><img src="'+p.img+'" alt="'+esc(p.name)+'"><div>'
+    + '<div class="nm">'+esc(p.name)+'</div><div class="pk">'+esc(p.pack)+'</div>'
+    + (p.note ? '<div class="nt">'+esc(p.note)+'</div>' : '')
+    + '<div class="pr">'+inr(p.price)+(p.old?'<span class="old">'+inr(p.old)+'</span>':'')+'</div></div></button>';
+}
+function renderHome(){
+  screen.innerHTML =
+    '<div class="pad gap">'
+    + '<div class="row" style="gap:12px"><img class="logo" src="logo.jpg" alt="MAKB Snacks Hub logo"><div>'
+    + '<div class="muted" style="font-size:13px">Wholesale bakery, Malappuram</div>'
+    + '<div class="serif" style="font-size:24px;line-height:1.2">MAKB Snacks Hub</div></div></div>'
+    + '<input id="q" class="search" type="search" placeholder="Search snacks and biscuits" aria-label="Search snacks and biscuits" value="'+esc(state.q)+'">'
+    + '<div class="banner"><h2 class="serif">Freshly baked every day</h2><p>Order in bulk for your shop, café or function</p></div>'
+    + '<div class="chips" id="chips"></div>'
+    + '<div id="offer"></div>'
+    + '<h3>Customer favourites</h3>'
+    + '<div id="list" class="gap12"></div>'
+    + '</div>';
+  document.getElementById('q').oninput = function(e){ state.q = e.target.value; renderList(); };
+  renderChips();
+  renderList();
+}
+function renderChips(){
+  var el = document.getElementById('chips');
+  el.innerHTML = CHIPS.map(function(c){
+    return '<button class="chip'+(state.chip===c[0]?' on':'')+'" data-c="'+c[0]+'">'+c[1]+'</button>';
+  }).join('');
+  Array.prototype.forEach.call(el.querySelectorAll('button'), function(b){
+    b.onclick = function(){ state.chip = b.getAttribute('data-c'); renderChips(); renderList(); };
+  });
+}
+function renderList(){
+  var q = state.q.trim().toLowerCase();
+  var list = P.filter(function(p){
+    return (state.chip==='all' || GROUPS[state.chip].indexOf(p.id)>-1) && p.name.toLowerCase().indexOf(q)>-1;
+  });
+  var showOffer = state.chip==='all' && 'ghee madakku'.indexOf(q)>-1;
+  document.getElementById('offer').innerHTML = showOffer
+    ? '<div class="gap12"><h3>Offers</h3><button class="card offer" data-pid="madakku"><img src="madakku.jpg" alt="Ghee Madakku"><div>'
+      + '<span class="tag">OFFER</span><div class="nm" style="margin-top:4px">Ghee Madakku</div>'
+      + '<div><span class="muted" style="text-decoration:line-through">'+inr(259)+'</span> '
+      + '<b style="font-size:18px;color:#8B3E00;margin-left:8px">Only '+inr(239)+'</b></div></div></button></div>'
+    : '';
+  document.getElementById('list').innerHTML = list.length
+    ? list.map(productCard).join('')
+    : '<div class="muted" style="padding:12px 4px">No snacks match your search.</div>';
+  Array.prototype.forEach.call(screen.querySelectorAll('[data-pid]'), function(b){
+    b.onclick = function(){
+      state.pid = b.getAttribute('data-pid');
+      state.qty = cart[state.pid] || 5;
+      go('product');
+    };
+  });
+}
+
+/* ---------- Product ---------- */
+function renderProduct(){
+  var p = byId(state.pid);
+  screen.innerHTML =
+    '<img class="hero" src="'+(p.hero||p.img)+'" alt="'+esc(p.name)+'">'
+    + '<div class="pad gap" style="gap:14px">'
+    + '<button class="back" id="bk">← Back to products</button>'
+    + '<div><div class="serif" style="font-size:32px;line-height:1.2">'+esc(p.name)+'</div>'
+    + (p.tagline ? '<div class="script">'+esc(p.tagline)+'</div>' : '')
+    + (p.note ? '<div style="font-weight:500;color:var(--brown);font-size:14px;margin-top:4px">'+esc(p.note)+'</div>' : '')
+    + '</div>'
+    + '<div class="muted" style="line-height:1.5">'+esc(p.desc)+'</div>'
+    + '<div class="row" style="align-items:baseline;gap:8px"><span style="font-weight:600;font-size:28px">'+inr(p.price)+'</span>'
+    + (p.old ? '<span class="muted" style="text-decoration:line-through">'+inr(p.old)+'</span>' : '')
+    + '<span style="font-size:14px">per '+esc(p.pack)+'</span></div>'
+    + '<div><span class="free"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F5A2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13v10H1z"/><path d="M14 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Free delivery</span></div>'
+    + '<div class="row" style="justify-content:space-between;margin-top:6px"><span>Packs</span>'
+    + '<div class="row" style="gap:18px"><button class="step" id="mn" aria-label="Decrease packs">−</button>'
+    + '<b id="qt" style="font-size:20px;min-width:24px;text-align:center">'+state.qty+'</b>'
+    + '<button class="step dark" id="pl" aria-label="Increase packs">+</button></div></div>'
+    + '<button class="btn" id="add" style="margin-top:8px">Add to cart</button>'
+    + '</div>';
+  document.getElementById('bk').onclick = back;
+  document.getElementById('mn').onclick = function(){ if(state.qty>1){ state.qty--; document.getElementById('qt').textContent = state.qty; } };
+  document.getElementById('pl').onclick = function(){ state.qty++; document.getElementById('qt').textContent = state.qty; };
+  document.getElementById('add').onclick = function(){
+    cart[p.id] = state.qty; save('makb_cart', cart);
+    stack = ['home']; go('cart');
+  };
+}
+
+/* ---------- Cart ---------- */
+function renderCart(){
+  var lines = cartLines();
+  var body;
+  if (!lines.length){
+    body = '<div class="muted" style="padding:40px 4px;text-align:center">Your cart is empty.</div>';
+  } else {
+    body = '<div class="gap12">' + lines.map(function(l){
+      return '<div class="card"><img src="'+l.p.img+'" alt="'+esc(l.p.name)+'" style="width:72px;height:72px;border-radius:12px">'
+        + '<div style="flex:1"><div class="nm">'+esc(l.p.name)+'</div>'
+        + '<div class="pk">'+l.qty+' packs × '+inr(l.p.price)+'</div></div>'
+        + '<button class="rm" data-rm="'+l.p.id+'">Remove</button></div>';
+    }).join('') + '</div>';
+  }
+  screen.innerHTML =
+    '<div class="pad gap" style="gap:14px">'
+    + '<button class="back" id="more">← Add more items</button>'
+    + '<div class="serif" style="font-size:32px;line-height:1.2">Your cart</div>'
+    + body
+    + (lines.length
+      ? '<div class="sum" style="margin-top:8px"><div><span>Items ('+cartPacks()+' packs)</span><span>'+inr(cartTotal())+'</span></div>'
+        + '<div><span>Delivery</span><span>Confirmed on WhatsApp</span></div>'
+        + '<div class="tot"><span>Total</span><span>'+inr(cartTotal())+'</span></div></div>'
+        + '<button class="btn" id="go">Continue to delivery</button>'
+      : '')
+    + '</div>';
+  document.getElementById('more').onclick = function(){ goRoot('home'); };
+  Array.prototype.forEach.call(screen.querySelectorAll('[data-rm]'), function(b){
+    b.onclick = function(){ delete cart[b.getAttribute('data-rm')]; save('makb_cart', cart); render(); };
+  });
+  var g = document.getElementById('go'); if (g) g.onclick = function(){ go('delivery'); };
+}
+
+/* ---------- Delivery ---------- */
+function field(id, label, ph, type){
+  var v = state.form[id] || '';
+  return '<div style="margin-bottom:14px"><label class="lbl" for="'+id+'">'+label+'</label>'
+    + '<input class="inp" id="'+id+'" type="'+(type||'text')+'" placeholder="'+ph+'" value="'+esc(v)+'">'
+    + '<div class="err" id="e_'+id+'"></div></div>';
+}
+function renderDelivery(){
+  screen.innerHTML =
+    '<div class="pad" style="padding-bottom:24px">'
+    + '<button class="back" id="bk">← Back to cart</button>'
+    + '<div class="serif" style="font-size:32px;line-height:1.2;margin:8px 0 16px">Delivery details</div>'
+    + field('name','Shop or customer name','Your name')
+    + field('mobile','Mobile number','10-digit number','tel')
+    + field('address','Delivery address','Shop, street, place')
+    + field('date','Delivery date','DD/MM/YYYY')
+    + '<span class="lbl">Payment</span>'
+    + '<label class="pay"><input type="radio" name="pay" value="UPI"'+(state.pay==='UPI'?' checked':'')+'>UPI</label>'
+    + '<label class="pay"><input type="radio" name="pay" value="Cash on delivery"'+(state.pay!=='UPI'?' checked':'')+'>Cash on delivery</label>'
+    + '<button class="btn" id="send" style="margin-top:16px">Send order on WhatsApp</button>'
+    + '</div>';
+  document.getElementById('bk').onclick = back;
+  ['name','mobile','address','date'].forEach(function(id){
+    document.getElementById(id).oninput = function(e){ state.form[id] = e.target.value; };
+  });
+  Array.prototype.forEach.call(screen.querySelectorAll('input[name=pay]'), function(r){
+    r.onchange = function(){ state.pay = r.value; };
+  });
+  document.getElementById('send').onclick = sendOrder;
+}
+function sendOrder(){
+  var f = state.form, ok = true;
+  function bad(id, msg){ ok = false; document.getElementById(id).classList.add('bad'); document.getElementById('e_'+id).textContent = msg; }
+  ['name','mobile','address','date'].forEach(function(id){
+    document.getElementById(id).classList.remove('bad'); document.getElementById('e_'+id).textContent='';
+  });
+  if (!(f.name||'').trim()) bad('name','Please enter a name');
+  if (!/^\d{10}$/.test((f.mobile||'').replace(/\s/g,''))) bad('mobile','Enter a 10-digit mobile number');
+  if (!(f.address||'').trim()) bad('address','Please enter the delivery address');
+  if (!/^\d{1,2}\/\d{1,2}\/\d{4}$/.test((f.date||'').trim())) bad('date','Use the format DD/MM/YYYY');
+  if (!ok) return;
+  var lines = cartLines();
+  if (!lines.length){ goRoot('cart'); return; }
+  var msg = '*New order - MAKB Snacks Hub*\n\n'
+    + 'Name: '+f.name.trim()+'\n'
+    + 'Mobile: '+f.mobile.replace(/\s/g,'')+'\n'
+    + 'Address: '+f.address.trim()+'\n'
+    + 'Delivery date: '+f.date.trim()+'\n'
+    + 'Payment: '+state.pay+'\n\n'
+    + 'Items:\n'
+    + lines.map(function(l){ return '- '+l.p.name+': '+l.qty+' packs x Rs '+l.p.price+' = Rs '+(l.qty*l.p.price).toLocaleString('en-IN'); }).join('\n')
+    + '\n\nTotal: Rs '+cartTotal().toLocaleString('en-IN')+' (delivery charge to be confirmed)';
+  lastOrder = {
+    items: lines.map(function(l){ return {name:l.p.name, qty:l.qty}; }),
+    total: cartTotal(), stage: 0
+  };
+  save('makb_order', lastOrder);
+  cart = {}; save('makb_cart', cart);
+  stack = ['home']; go('sent');
+  setTimeout(function(){ window.location.href = 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg); }, 400);
+}
+
+/* ---------- Order sent / My order ---------- */
+function orderCard(o){
+  return '<div class="card" style="display:block"><div style="font-weight:600;margin-bottom:8px">Your order</div>'
+    + o.items.map(function(i){ return '<div class="row" style="justify-content:space-between;margin-bottom:8px"><span>'+esc(i.name)+'</span><span>'+i.qty+' packs</span></div>'; }).join('')
+    + '<div class="row" style="justify-content:space-between;font-weight:600"><span>Total</span><span>'+inr(o.total)+'</span></div></div>'
+    + '<div class="steps">'+STEPS.map(function(s,i){ return '<div class="'+(i===o.stage?'now':'')+'">'+(i+1)+'. '+s+'</div>'; }).join('')+'</div>';
+}
+function renderSent(){
+  screen.innerHTML =
+    '<div class="pad gap" style="align-items:stretch;text-align:center">'
+    + '<img src="logo_big.jpg" alt="MAKB Snacks Hub logo" style="width:100px;height:113px;object-fit:cover;border-radius:8px;align-self:center">'
+    + '<div class="serif" style="font-size:34px;line-height:1.2">Order sent</div>'
+    + '<div class="muted" style="line-height:1.5;margin:0 auto;max-width:300px">Press <b>Send</b> in WhatsApp to place your order. We will confirm delivery time and charge there.</div>'
+    + '<div style="text-align:left" class="gap12">'+orderCard(lastOrder)+'</div>'
+    + '<button class="btn dark" id="hm">Back to home</button></div>';
+  document.getElementById('hm').onclick = function(){ goRoot('home'); };
+}
+function renderOrders(){
+  screen.innerHTML = '<div class="pad gap" style="gap:14px"><div class="serif" style="font-size:32px;line-height:1.2">My order</div>'
+    + (lastOrder ? '<div class="gap12">'+orderCard(lastOrder)+'</div>'
+                 : '<div class="muted" style="padding:40px 4px;text-align:center">No orders yet.</div>')
+    + '</div>';
+}
+
+history.replaceState(stack.slice(),'');
+render();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
